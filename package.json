@@ -1,0 +1,32 @@
+{
+  "name": "smart-calculator",
+  "version": "1.0.0",
+  "description": "Smart AI Calculator with advanced features",
+  "scripts": {
+    "install-all": "cd backend && npm install && cd ../frontend && npm install",
+    "dev": "concurrently \"cd backend && npm run dev\" \"cd frontend && npm start\"",
+    "start-backend": "cd backend && npm start",
+    "start-frontend": "cd frontend && npm start",
+    "build": "cd frontend && npm run build"
+  },
+  "keywords": [
+    "calculator",
+    "ai",
+    "voice-input",
+    "image-recognition",
+    "graphing",
+    "scientific-calculator"
+  ],
+  "author": "Smart Calculator Team",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "mongoose": "^9.6.3",
+    "openai": "^6.39.1"
+  }
+}

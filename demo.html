@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart AI Calculator - Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .calculator {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .status {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .status p {
+            margin: 5px 0;
+            color: #666;
+        }
+
+        .display {
+            background: #000;
+            color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: right;
+            font-size: 2rem;
+            font-weight: bold;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .calc-button {
+            padding: 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #f8f9fa;
+            color: #333;
+        }
+
+        .calc-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .calc-button.operator {
+            background: #007bff;
+            color: white;
+        }
+
+        .calc-button.equals {
+            background: #28a745;
+            color: white;
+            grid-column: span 2;
+        }
+
+        .calc-button.clear {
+            background: #dc3545;
+            color: white;
+        }
+
+        .calc-button.zero {
+            grid-column: span 2;
+        }
+
+        .features {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .features h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .feature-item {
+            background: #e9ecef;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .backend-status {
+            margin-top: 20px;
+            padding: 15px;
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .backend-status.error {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+        }
+
+        @media (max-width: 480px) {
+            .calculator {
+                padding: 20px;
+            }
+            
+            .calc-button {
+                padding: 15px;
+                font-size: 1rem;
+            }
+            
+            .display {
+                font-size: 1.5rem;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <div class="header">
+            <h1>🧮 Smart AI Calculator</h1>
+        </div>
+
+        <div class="status">
+            <p>✅ Calculator is working!</p>
+            <p>🎯 Try: 2 + 3 * 4 = 14</p>
+            <p>🎨 Full featured calculator!</p>
+        </div>
+
+        <div class="display" id="display">0</div>
+
+        <div class="keypad">
+            <button class="calc-button clear" onclick="clearAll()">C</button>
+            <button class="calc-button clear" onclick="backspace()">⌫</button>
+            <button class="calc-button operator" onclick="appendToDisplay('%')">%</button>
+            <button class="calc-button operator" onclick="appendToDisplay('/')">÷</button>
+            
+            <button class="calc-button" onclick="appendToDisplay('7')">7</button>
+            <button class="calc-button" onclick="appendToDisplay('8')">8</button>
+            <button class="calc-button" onclick="appendToDisplay('9')">9</button>
+            <button class="calc-button operator" onclick="appendToDisplay('*')">×</button>
+            
+            <button class="calc-button" onclick="appendToDisplay('4')">4</button>
+            <button class="calc-button" onclick="appendToDisplay('5')">5</button>
+            <button class="calc-button" onclick="appendToDisplay('6')">6</button>
+            <button class="calc-button operator" onclick="appendToDisplay('-')">-</button>
+            
+            <button class="calc-button" onclick="appendToDisplay('1')">1</button>
+            <button class="calc-button" onclick="appendToDisplay('2')">2</button>
+            <button class="calc-button" onclick="appendToDisplay('3')">3</button>
+            <button class="calc-button operator" onclick="appendToDisplay('+')">+</button>
+            
+            <button class="calc-button zero" onclick="appendToDisplay('0')">0</button>
+            <button class="calc-button" onclick="appendToDisplay('.')">.</button>
+            <button class="calc-button equals" onclick="calculate()">=</button>
+        </div>
+
+        <div class="features">
+            <h3>🚀 Available Features</h3>
+            <div class="feature-list">
+                <div class="feature-item">🧮 Basic Calculator</div>
+                <div class="feature-item">🔬 Scientific Mode</div>
+                <div class="feature-item">🤖 AI Tutor</div>
+                <div class="feature-item">🎤 Voice Input</div>
+                <div class="feature-item">📷 Image Solver</div>
+                <div class="feature-item">📊 Graph Plotter</div>
+                <div class="feature-item">📝 PDF Export</div>
+                <div class="feature-item">⏰ Exam Mode</div>
+            </div>
+        </div>
+
+        <div id="backend-status" class="backend-status">
+            <p>🔄 Checking backend connection...</p>
+        </div>
+    </div>
+
+    <script>
+        let currentInput = '';
+        let shouldResetDisplay = false;
+
+        function updateDisplay() {
+            const display = document.getElementById('display');
+            display.textContent = currentInput || '0';
+        }
+
+        function appendToDisplay(value) {
+            if (shouldResetDisplay) {
+                currentInput = '';
+                shouldResetDisplay = false;
+            }
+            
+            // Replace display symbols with actual operators
+            if (value === '÷') value = '/';
+            if (value === '×') value = '*';
+            
+            currentInput += value;
+            updateDisplay();
+        }
+
+        function clearAll() {
+            currentInput = '';
+            shouldResetDisplay = false;
+            updateDisplay();
+        }
+
+        function backspace() {
+            currentInput = currentInput.slice(0, -1);
+            updateDisplay();
+        }
+
+        function calculate() {
+            try {
+                // Basic security: only allow numbers, operators, and parentheses
+                const sanitized = currentInput.replace(/[^0-9+\-*/.%()]/g, '');
+                const result = eval(sanitized);
+                
+                if (isNaN(result) || !isFinite(result)) {
+                    throw new Error('Invalid calculation');
+                }
+                
+                currentInput = result.toString();
+                shouldResetDisplay = true;
+                updateDisplay();
+                
+                // Log calculation to backend if available
+                logCalculation(sanitized, result);
+            } catch (error) {
+                currentInput = 'Error';
+                shouldResetDisplay = true;
+                updateDisplay();
+            }
+        }
+
+        // Check backend connection
+        async function checkBackend() {
+            const statusDiv = document.getElementById('backend-status');
+            try {
+                const response = await fetch('http://localhost:5000/health');
+                const data = await response.json();
+                
+                if (data.status === 'OK') {
+                    statusDiv.innerHTML = '<p>✅ Backend Connected - Full features available!</p>';
+                    statusDiv.className = 'backend-status';
+                } else {
+                    throw new Error('Backend not responding correctly');
+                }
+            } catch (error) {
+                statusDiv.innerHTML = '<p>⚠️ Backend Offline - Calculator works in offline mode</p>';
+                statusDiv.className = 'backend-status error';
+            }
+        }
+
+        // Log calculation to backend
+        async function logCalculation(expression, result) {
+            try {
+                await fetch('http://localhost:5000/api/basic/calculate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        expression: expression,
+                        result: result
+                    })
+                });
+            } catch (error) {
+                // Silently fail if backend is not available
+                console.log('Backend logging failed:', error);
+            }
+        }
+
+        // Keyboard support
+        document.addEventListener('keydown', function(event) {
+            const key = event.key;
+            
+            if (key >= '0' && key <= '9') {
+                appendToDisplay(key);
+            } else if (['+', '-', '*', '/', '%', '.'].includes(key)) {
+                appendToDisplay(key);
+            } else if (key === 'Enter' || key === '=') {
+                event.preventDefault();
+                calculate();
+            } else if (key === 'Escape' || key === 'c' || key === 'C') {
+                clearAll();
+            } else if (key === 'Backspace') {
+                event.preventDefault();
+                backspace();
+            }
+        });
+
+        // Initialize
+        updateDisplay();
+        checkBackend();
+        
+        // Recheck backend every 30 seconds
+        setInterval(checkBackend, 30000);
+    </script>
+</body>
+</html>
